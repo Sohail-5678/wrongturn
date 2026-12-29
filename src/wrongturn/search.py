@@ -28,6 +28,7 @@ Belief = tuple[float, float]
 BEFORE = (1.2, 0.95)  # before the wrong turn: about 56%, but it can be almost anything
 AFTER = (0.05, 50.0)  # after it: practically never, because damage in that world is permanent
 CAREFUL = (1.0, 20.0)  # after it, in a system nobody has measured: a hopeless replay may still win now and then
+NEUTRAL = (1.0, 1.0)  # before it, with an agent nobody has measured: every chance is equally likely
 
 
 class Search:

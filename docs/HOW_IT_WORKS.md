@@ -83,6 +83,6 @@ Every run is a list of events in SQLite that can only be added to. Database trig
 
 `agents.py`, `debugger.py`
 
-An agent is a function from "what has happened so far" to "the next command". The built-in one is the tiny model. `ChatAgent` is any chat model behind an OpenAI-style address, so free tiers and local models work. It is told the commands and, in a few sentences, the same textbook that the tiny model learned from its examples. A run can only be replayed by the agent that played it, because the question is how *that* agent would have gone on.
+An agent is a function from "what has happened so far" to "the next command". The built-in one is the tiny model. `ChatAgent` is any chat model behind an OpenAI-style address, so free tiers and local models work. It is told the commands and, in a few sentences, the same textbook that the tiny model learned from its examples. A run can only be replayed by the agent that played it, because the question is how *that* agent would have gone on. Nobody has measured how often another move saves a run of your model, so for it the search starts without an opinion on that.
 
 What a chat model writes is never trusted. The first line that is a real command is used, and everything else becomes "unclear". There is a hard limit on the number of calls, so a search cannot use up a free quota by accident. The key is only sent to the address you gave: over https, or to your own machine, and never along a redirect.

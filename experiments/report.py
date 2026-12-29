@@ -16,7 +16,7 @@ from statistics import fmean, stdev
 
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from wrongturn.search import AFTER, find_wrong_turn  # noqa: E402
+from wrongturn.search import AFTER, NEUTRAL, Report, Search, find_wrong_turn  # noqa: E402
 
 RAW = ROOT / "results" / "raw"
 SAVABLE = 0.10  # a step counts as "could still save the run" if at least 1 in 10 replays from it win
@@ -189,6 +189,39 @@ def learn_summary() -> dict:
     )
 
 
+def think_again(found: dict) -> Report:
+    """What the search would believe after exactly the same replays if it had started without an opinion."""
+    search = Search(len(found["wins"]) - 1, NEUTRAL, AFTER)
+    for step, (wins, losses) in enumerate(zip(found["wins"], found["losses"], strict=True)):
+        for win in [True] * wins + [False] * losses:
+            search.record(step, win)
+    return search.report()
+
+
+def chat_summary() -> dict:
+    """Experiment 3: what an ordinary language model solved, how it lost, and whether its wrong turns were found."""
+    out = {}
+    for name in ("commands", "runbook", "hint"):
+        runs = json.loads((RAW / f"chat_{name}.json").read_text())["runs"]
+        lost = [r for r in runs if r["outcome"] != "resolved"]
+        calm = [r for r in lost if not r["broke"]]
+        solved, unclear = len(runs) - len(lost), sum(any(c == "unclear" for c, _ in r["steps"]) for r in runs)
+        out[name] = dict(
+            runs=len(runs), solved=solved, interval=interval(solved, len(runs)), broke=len(lost) - len(calm),
+            early=sum(r["outcome"] == "not resolved" for r in calm), late=sum(r["outcome"] == "out of time" for r in calm),
+            unclear=unclear,
+        )  # fmt: skip
+        checked = [r for r in runs if "truth" in r]
+        if checked:
+            rows = []
+            for r in checked:
+                f, again = r["found"], think_again(r["found"])
+                rows.append(dict(broke=r["broke"], truth=r["truth"], step=f["step"], sure=f["sure"], replays=f["replays"],
+                                 won=sum(f["wins"]), neutral=dict(step=again.step, sure=again.sure)))  # fmt: skip
+            out["search"] = dict(right=sum(r["truth"] == r["step"] for r in rows), runs=rows)
+    return out
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["fit"]:
         fit()
@@ -200,5 +233,7 @@ if __name__ == "__main__":
             out["learn"] = learn_summary()
         if (ROOT / "results" / "softer.json").exists():
             out["softer"] = json.loads((ROOT / "results" / "softer.json").read_text())
+        if (RAW / "chat_hint.json").exists():
+            out["chat"] = chat_summary()
         (ROOT / "results" / "summary.json").write_text(json.dumps(out, indent=1))
         print(json.dumps(out, indent=1)[:6000])

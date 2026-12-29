@@ -3598,6 +3598,227 @@
     "reached": 1000,
     "reached_right": 1000
    }
+  ],
+  "unknown": [
+   {
+    "start": "tuned",
+    "saved": 0.1,
+    "right": 0.587,
+    "replays": 48.896,
+    "reached": 559,
+    "reached_right": 359
+   },
+   {
+    "start": "tuned",
+    "saved": 0.15,
+    "right": 0.829,
+    "replays": 47.216,
+    "reached": 697,
+    "reached_right": 610
+   },
+   {
+    "start": "tuned",
+    "saved": 0.2,
+    "right": 0.947,
+    "replays": 41.752,
+    "reached": 854,
+    "reached_right": 824
+   },
+   {
+    "start": "tuned",
+    "saved": 0.3,
+    "right": 0.998,
+    "replays": 34.464,
+    "reached": 980,
+    "reached_right": 978
+   },
+   {
+    "start": "tuned",
+    "saved": 0.5,
+    "right": 1.0,
+    "replays": 27.448,
+    "reached": 1000,
+    "reached_right": 1000
+   },
+   {
+    "start": "neutral",
+    "saved": 0.1,
+    "right": 0.692,
+    "replays": 57.432,
+    "reached": 353,
+    "reached_right": 295
+   },
+   {
+    "start": "neutral",
+    "saved": 0.15,
+    "right": 0.902,
+    "replays": 54.88,
+    "reached": 508,
+    "reached_right": 492
+   },
+   {
+    "start": "neutral",
+    "saved": 0.2,
+    "right": 0.976,
+    "replays": 50.864,
+    "reached": 705,
+    "reached_right": 702
+   },
+   {
+    "start": "neutral",
+    "saved": 0.3,
+    "right": 1.0,
+    "replays": 44.676,
+    "reached": 931,
+    "reached_right": 931
+   },
+   {
+    "start": "neutral",
+    "saved": 0.5,
+    "right": 1.0,
+    "replays": 38.228,
+    "reached": 998,
+    "reached_right": 998
+   }
   ]
+ },
+ "chat": {
+  "commands": {
+   "runs": 60,
+   "solved": 19,
+   "interval": [
+    0.2130570584117433,
+    0.4423400494301654
+   ],
+   "broke": 1,
+   "early": 14,
+   "late": 26,
+   "unclear": 15
+  },
+  "runbook": {
+   "runs": 60,
+   "solved": 17,
+   "interval": [
+    0.1850667860430859,
+    0.4076752504973517
+   ],
+   "broke": 13,
+   "early": 12,
+   "late": 18,
+   "unclear": 8
+  },
+  "search": {
+   "right": 7,
+   "runs": [
+    {
+     "broke": 7,
+     "truth": 0,
+     "step": 0,
+     "sure": 0.9541679435520292,
+     "replays": 24,
+     "won": 0,
+     "neutral": {
+      "step": 0,
+      "sure": 0.9177788385541675
+     }
+    },
+    {
+     "broke": 4,
+     "truth": 3,
+     "step": 1,
+     "sure": 0.9503736472071107,
+     "replays": 24,
+     "won": 2,
+     "neutral": {
+      "step": 1,
+      "sure": 0.9153148886271031
+     }
+    },
+    {
+     "broke": 8,
+     "truth": 0,
+     "step": 0,
+     "sure": 0.9508631899025037,
+     "replays": 24,
+     "won": 0,
+     "neutral": {
+      "step": 0,
+      "sure": 0.913369496895762
+     }
+    },
+    {
+     "broke": 6,
+     "truth": 6,
+     "step": 6,
+     "sure": 0.9502941843454804,
+     "replays": 24,
+     "won": 2,
+     "neutral": {
+      "step": 6,
+      "sure": 0.9169568309766813
+     }
+    },
+    {
+     "broke": 3,
+     "truth": 0,
+     "step": 0,
+     "sure": 0.9517104185929784,
+     "replays": 64,
+     "won": 1,
+     "neutral": {
+      "step": 0,
+      "sure": 0.8750101594104758
+     }
+    },
+    {
+     "broke": 6,
+     "truth": 0,
+     "step": 0,
+     "sure": 0.9544405366801552,
+     "replays": 24,
+     "won": 0,
+     "neutral": {
+      "step": 0,
+      "sure": 0.920895608572489
+     }
+    },
+    {
+     "broke": 5,
+     "truth": 2,
+     "step": 2,
+     "sure": 0.9539164712768017,
+     "replays": 44,
+     "won": 3,
+     "neutral": {
+      "step": 2,
+      "sure": 0.9291535125120238
+     }
+    },
+    {
+     "broke": 9,
+     "truth": 8,
+     "step": 8,
+     "sure": 0.9547470806250208,
+     "replays": 24,
+     "won": 3,
+     "neutral": {
+      "step": 8,
+      "sure": 0.9252334213609043
+     }
+    }
+   ]
+  },
+  "hint": {
+   "runs": 60,
+   "solved": 12,
+   "interval": [
+    0.11828389736858964,
+    0.31782046091817007
+   ],
+   "broke": 5,
+   "early": 23,
+   "late": 20,
+   "unclear": 4
+  }
  }
 }

@@ -598,5 +598,87 @@
    "reached": 1000,
    "reached_right": 1000
   }
+ ],
+ "unknown": [
+  {
+   "start": "tuned",
+   "saved": 0.1,
+   "right": 0.587,
+   "replays": 48.896,
+   "reached": 559,
+   "reached_right": 359
+  },
+  {
+   "start": "tuned",
+   "saved": 0.15,
+   "right": 0.829,
+   "replays": 47.216,
+   "reached": 697,
+   "reached_right": 610
+  },
+  {
+   "start": "tuned",
+   "saved": 0.2,
+   "right": 0.947,
+   "replays": 41.752,
+   "reached": 854,
+   "reached_right": 824
+  },
+  {
+   "start": "tuned",
+   "saved": 0.3,
+   "right": 0.998,
+   "replays": 34.464,
+   "reached": 980,
+   "reached_right": 978
+  },
+  {
+   "start": "tuned",
+   "saved": 0.5,
+   "right": 1.0,
+   "replays": 27.448,
+   "reached": 1000,
+   "reached_right": 1000
+  },
+  {
+   "start": "neutral",
+   "saved": 0.1,
+   "right": 0.692,
+   "replays": 57.432,
+   "reached": 353,
+   "reached_right": 295
+  },
+  {
+   "start": "neutral",
+   "saved": 0.15,
+   "right": 0.902,
+   "replays": 54.88,
+   "reached": 508,
+   "reached_right": 492
+  },
+  {
+   "start": "neutral",
+   "saved": 0.2,
+   "right": 0.976,
+   "replays": 50.864,
+   "reached": 705,
+   "reached_right": 702
+  },
+  {
+   "start": "neutral",
+   "saved": 0.3,
+   "right": 1.0,
+   "replays": 44.676,
+   "reached": 931,
+   "reached_right": 931
+  },
+  {
+   "start": "neutral",
+   "saved": 0.5,
+   "right": 1.0,
+   "replays": 38.228,
+   "reached": 998,
+   "reached_right": 998
+  }
  ]
 }
