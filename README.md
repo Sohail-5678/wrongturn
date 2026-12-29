@@ -2,7 +2,7 @@
 
 **An AI agent that fails, finds the exact step where it went wrong, and learns from it. All of it runs in a browser tab.**
 
-[Live demo](https://wrongturn-two.vercel.app/) · [How it works](docs/HOW_IT_WORKS.md) · [Results](docs/RESULTS.md)
+[Live demo](https://ameer-shaik-wrongturn.vercel.app/) · [How it works](docs/HOW_IT_WORKS.md) · [Results](docs/RESULTS.md)
 
 [![Tests](https://github.com/Sohail-5678/wrongturn/actions/workflows/check.yml/badge.svg)](https://github.com/Sohail-5678/wrongturn/actions/workflows/check.yml)
 
@@ -34,7 +34,7 @@ Every number comes from a script in [`experiments/`](experiments) with fixed see
 
 ## Try it
 
-**In the browser:** open the [live demo](https://wrongturn-two.vercel.app/). Nothing to install.
+**In the browser:** open the [live demo](https://ameer-shaik-wrongturn.vercel.app/). Nothing to install.
 
 **In the terminal** (needs Python 3.11 or newer, and only NumPy):
 

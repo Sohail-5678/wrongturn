@@ -159,5 +159,6 @@ void main() {
   float d = length(at);
   float core = exp(-d * d * 4.0);
   float halo = exp(-d * d * 0.55) * 0.16;
-  result = vec4(colour * (core + halo), 0);   // alpha 0 means: only add light to the page
+  vec3 shine = colour * (core + halo);
+  result = vec4(shine, max(shine.r, max(shine.g, shine.b))); // light without alpha is invisible on a Mac
 }`

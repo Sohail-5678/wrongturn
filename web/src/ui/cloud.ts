@@ -155,5 +155,5 @@ in float sign_;
 out vec4 result;
 void main() {
   vec3 colour = sign_ > 0.0 ? vec3(0.80, 0.89, 1.0) : vec3(0.32, 0.47, 0.95);
-  result = vec4(colour * light, 0);
+  result = vec4(colour * light, max(colour.r, max(colour.g, colour.b)) * light);
 }`
