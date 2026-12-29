@@ -1,0 +1,7 @@
+{
+  "name": "wrongturn",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": { "ghcr.io/devcontainers/features/node:1": { "version": "22" } },
+  "postCreateCommand": "pip install -e '.[dev]' && cd web && npm ci",
+  "forwardPorts": [5173]
+}
