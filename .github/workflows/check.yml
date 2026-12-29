@@ -25,6 +25,7 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: pyproject.toml
+      - run: python -m pip install --upgrade pip setuptools # the ones that come with Python can be old and unsafe
       - run: pip install -e ".[dev]" pip-audit
       - run: ruff check .
       - run: ruff format --check .
