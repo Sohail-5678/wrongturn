@@ -1,8 +1,9 @@
-"""When does the search stop working? Two simulations, because our own world is too clear-cut to show it.
+"""When does the search stop working? Three simulations, because our own world is too clear-cut to show it.
 
 In our world, damage is permanent, so no replay from after the wrong turn ever wins. The first simulation
 takes the real chances from the test runs and lets those hopeless replays win now and then. The second one
-makes the agent weaker, so that even a good move rarely saves the run. No language model is involved.
+makes the agent weaker, so that even a good move rarely saves the run. The third one asks what the search
+should expect of an agent in our world that nobody has measured. No language model is involved.
 
   python experiments/softer.py     about a minute on four cores
 """
@@ -20,11 +21,12 @@ ROOT = Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "experiments")]
 from report import RAW, truth  # noqa: E402
 
-from wrongturn.search import AFTER, BEFORE, CAREFUL, Search, find_wrong_turn  # noqa: E402
+from wrongturn.search import AFTER, BEFORE, CAREFUL, NEUTRAL, Search, find_wrong_turn  # noqa: E402
 
 LUCK, REPEATS = (0.0, 0.02, 0.05, 0.08), 10
 TRIES, NEEDED = (1, 3, 5, 9, 15, 21), (1, 2, 3, 4, 5, 6)  # every halving that costs at most as much as our budget
 SAVED, BUDGETS, STEPS, WEAK_RUNS = (0.2, 0.3, 0.4, 0.6, 0.8), (64, 256), 10, 1000
+STARTS, UNKNOWN = dict(tuned=BEFORE, neutral=NEUTRAL), (0.1, 0.15, 0.2, 0.3, 0.5)
 
 
 def halving(steps: int, replay, tries: int, needed: int) -> tuple[int, int]:
@@ -90,10 +92,26 @@ def weak(job: tuple[float, int]) -> dict:
                 sure=sure / WEAK_RUNS, replays=replays / WEAK_RUNS, reached=reached, reached_right=reached_right)  # fmt: skip
 
 
+def unknown(job: tuple[str, float]) -> dict:
+    """An agent in our world that saves this share of replays up to the wrong turn. Some of its runs have none."""
+    name, saved = job
+    right = reached = reached_right = replays = 0
+    for seed in range(WEAK_RUNS):
+        rng, edge = random.Random(seed), seed % (STEPS + 1)  # 0: whatever it changes, it loses
+        replay = lambda asked, r=rng, e=edge: [s <= e and r.random() < saved for s in asked]  # noqa: E731
+        r = find_wrong_turn(STEPS, replay, seed=seed, before=STARTS[name], after=AFTER)
+        right, replays = right + (r.step == edge), replays + r.replays
+        if r.sure >= 0.95:
+            reached, reached_right = reached + 1, reached_right + (r.step == edge)
+    return dict(start=name, saved=saved, right=right / WEAK_RUNS, replays=replays / WEAK_RUNS,
+                reached=reached, reached_right=reached_right)  # fmt: skip
+
+
 if __name__ == "__main__":
     with Pool(4) as pool:
         parts = pool.map(lucky, [(luck, seed) for luck in LUCK for seed in range(REPEATS)], 1)
         rare = pool.map(weak, [(s, b) for s in SAVED for b in BUDGETS], 1)
+        starts = pool.map(unknown, [(name, s) for name in STARTS for s in UNKNOWN], 1)
     luck = {}
     for i, x in enumerate(LUCK):
         mine = parts[i * REPEATS : (i + 1) * REPEATS]
@@ -104,7 +122,7 @@ if __name__ == "__main__":
     for tries in TRIES:
         names = [n for n in luck["0.0"] if n.startswith(f"halving, {tries} each")]
         best[tries] = max(names, key=lambda n: sum(luck[str(x)][n]["right"] for x in LUCK))
-    out = dict(luck=luck, halving=[best[t] for t in TRIES], weak=rare)
+    out = dict(luck=luck, halving=[best[t] for t in TRIES], weak=rare, unknown=starts)
     (ROOT / "results" / "softer.json").write_text(json.dumps(out, indent=1))
 
     print(f"{'chance to win by luck after the wrong turn':46}" + "".join(f"{x:>16.0%}" for x in LUCK))
@@ -113,3 +131,6 @@ if __name__ == "__main__":
     print("\nan agent that saves few replays, default search")
     for r in rare:
         print("  saves {saved:.0%}, budget {budget}: right {right:.1%}, claims {sure:.0%}, says no step {nowhere:.0%}, {replays:.0f} replays, reached 95% in {reached}, right in {reached_right} of those".format(**r))  # fmt: skip
+    print("\nwhat to expect of an agent that nobody has measured, in our world")
+    for r in starts:
+        print("  {start:7} start, saves {saved:.0%}: right {right:.1%}, {replays:.0f} replays, reached 95% in {reached}, right in {reached_right} of those".format(**r))  # fmt: skip

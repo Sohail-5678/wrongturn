@@ -58,6 +58,7 @@ export function How({ weights, repo }: { weights: number; repo: string }) {
             <li>The world is small and made up. The numbers say that the method works here, not everywhere.</li>
             <li>Replaying needs a system that can be reset. Real tools would need a sandbox or recorded replies.</li>
             <li>The search needs an agent that can be saved. If the right move saves only one replay in five, its usual 64 replays are not enough.</li>
+            <li>An ordinary chat model with four billion weights falls into the same trap here, but it solves so little that often no single step could have saved it. <A to={`${repo}/blob/main/docs/RESULTS.md#3-an-ordinary-language-model-takes-the-shift`}>The numbers</A>.</li>
             <li>The wrong turn is the last moment that could still save the run. That is not always the first mistake.</li>
             <li>The first incident on this page was picked because it shows the pattern well. All others are random.</li>
           </ul>

@@ -100,6 +100,43 @@ Every rule is tried with and without rereading runs that the agent won. Every tr
 
 **Learned:** where a lesson comes from matters more than how many there are. One step before the wrong turn, the move was still harmless. Training against it teaches the wrong thing, and it is the worst place to learn from. Lessons from every step contain the right one, but it drowns in the others.
 
+## 3. An ordinary language model takes the shift
+
+**Changed:** the agent. Qwen3-4B-Instruct-2507, an open chat model with four billion weights, gets 60 incidents. It runs on the same four cores, compressed to about four bits per weight. It was not trained for this world. All it gets is a page of instructions, in three versions, and each version adds one thing to the one before.
+
+**Measured:**
+
+| The chat model gets | Solved | Broke a healthy service | Ended it too early | Ran out of time | Wrote something that is no command |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| The list of commands | 19 of 60 (21% to 44%) | 1 | 14 | 26 | 15 |
+| ... and the textbook in a few sentences | 17 of 60 (19% to 41%) | 13 | 12 | 18 | 8 |
+| ... and the rule "one command, one service" | 12 of 60 (12% to 32%) | 5 | 23 | 20 | 4 |
+
+The ranges in brackets are 95% intervals. For comparison: the tiny model solves 60% of the same 60 incidents and breaks a healthy service in 39% of its runs, with 20 tries at each.
+
+Then the search looked for the wrong turn in eight lost runs. They are the first ones in which the chat model, with the textbook, broke a healthy service. The truth comes from a small brute force: 20 replays per step, from the step that broke something back to the first one where another move saves at least 10%.
+
+| It broke the service at | Brute force: the wrong turn is | The search says | It claimed | Replays |
+| ---: | ---: | ---: | ---: | ---: |
+| step 7 | no step | no step | 95% | 24 |
+| step 4 | step 3 | step 1 (wrong) | 95% | 24 |
+| step 8 | no step | no step | 95% | 24 |
+| step 6 | step 6 | step 6 | 95% | 24 |
+| step 3 | no step | no step | 95% | 64 |
+| step 6 | no step | no step | 95% | 24 |
+| step 5 | step 2 | step 2 | 95% | 44 |
+| step 9 | step 8 | step 8 | 95% | 24 |
+
+The search is right in 7 of 8. In 4 of these, the right answer is that no single step could have saved the run. With 20 replays per step the brute force itself is rough: a step that really saves 10% would be missed about four times in ten.
+
+**Learned:**
+
+- **Good advice moved the failures, it did not reduce them.** "A release from just before the alert is usually guilty" is true in the textbook. Once it has read that, the chat model looks for fresh releases and undoes healthy ones: 13 broken services instead of 1 (5 in the third version), and no more incidents solved. The tiny model learned the same rule from examples and loses in the same way. So the trap lies in the advice, not in the tiny model.
+- **The form of the commands was not the problem.** In 8 runs the chat model wrote something that is no command, mostly one command for two services, such as `check search gateway`. In three of them it repeated that until time was up. A rule against it halved the number of these runs, but no more incidents were solved. In solved incidents, the three versions are too close to call.
+- **A weak agent often has no wrong turn.** In 4 of the 8 runs no step reached 10%. Whatever the chat model changed, it went on to lose. That is no surprise for an agent that solves about one incident in four.
+- **The search was too sure of itself, again.** It started with beliefs that fit the tiny model, where another move saves half of the replays. Here that was 11 of 252. In the one miss it gave up on step 3 after five lost replays, although other moves there save about a third. In a simulation of an agent that saves 15%, that start is right in only 88% of the runs in which it claims 95%. Without any opinion at the start it is right in 97%, for about eight more replays. Now it starts that way for every agent but the tiny one. The table above was made before that change.
+- **This is not a race.** The tiny model was trained on 200,000 incidents, the chat model has read one page. It only shows that a model trained for one job can beat a general one that is 4,600 times larger.
+
 ## What went wrong on the way
 
 These are kept here because they changed the design.
@@ -119,9 +156,10 @@ These are kept here because they changed the design.
 - The world is small and made up. The numbers show that the method works here, not everywhere.
 - The wrong turn is a definition: the last step where a different move still saves at least 10% of replays. With another limit, a few runs get another answer.
 - In this world the damage of a wrong rollback is permanent. That makes the cliff very sharp. In a softer world the search needs about twice as many replays, see 1b, and with a weak agent it needs more again, see 1c.
-- All numbers come from one trained model. Another training run gives a slightly different model and slightly different numbers.
+- All numbers in parts 1 and 2 come from one trained model. Another training run gives a slightly different model and slightly different numbers.
 - The ranges in part 2 cover the luck of training and of testing. They do not cover everything: all trainings draw their lost runs from the same pool of 400.
 - The browser and the scripts use the same method but different random numbers, so a single run on the page will not match the averages here exactly.
+- Part 3 is small: one chat model, 60 incidents, and a handful of searches. Its answers are drawn by chance on a model server, so another run gives somewhat different numbers.
 
 ## Repeat it
 
@@ -155,6 +193,20 @@ python experiments/learn.py test && python experiments/learn.py why
 
 ```bash
 python experiments/report.py
+```
+
+Part 3 needs a language model behind an OpenAI-style address. [`.env.example`](../.env.example) explains the settings. With a model of this size it takes about an hour on four cores.
+
+```bash
+python experiments/any_model.py results/raw/chat_commands.json --no-runbook --no-hint --search 0
+```
+
+```bash
+python experiments/any_model.py results/raw/chat_runbook.json --no-hint
+```
+
+```bash
+python experiments/any_model.py results/raw/chat_hint.json --search 0
 ```
 
 To start from a new model instead:

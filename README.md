@@ -28,6 +28,7 @@ There is no server, no API key and no cost. The model file is 0.9 MB. On four or
 | Does it get better? | From 57% to 94% of unseen incidents, after learning from 100 lost runs. That is the average of 12 trainings, the worst reached 87%. |
 | Does the step matter? | Yes. With lessons from a random step it reaches 85%, and with lessons from one step too early 71%. |
 | Does it forget? | A little. On the incidents it was raised on, it went from 97% to 96%. |
+| And with an ordinary language model? | Only partly. Qwen3-4B, which had read a page of instructions, solved 12 to 19 of 60 incidents and fell into the same trap. The search was right in 7 of 8 of its lost runs. In 4 of those 8, no single step could have saved it. |
 
 Every number comes from a script in [`experiments/`](experiments) with fixed seeds. [RESULTS.md](docs/RESULTS.md) has the details, the comparisons and the limits.
 

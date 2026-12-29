@@ -6,7 +6,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor
 
 from .agents import Agent
-from .search import AFTER, Report, find_wrong_turn
+from .search import AFTER, BEFORE, NEUTRAL, Report, find_wrong_turn
 from .store import Store
 from .world import Run, make_incident, replay
 
@@ -61,11 +61,10 @@ class Debugger:
         self.store.add(branch, "end", dict(outcome=run.outcome))
         return branch
 
-    def find(
-        self, name: str, budget: int = 64, sure: float = 0.95, on_replay=None
-    ) -> tuple[Report, dict[str, list[int]]]:
-        """Which step lost this run? Also returns how each other move did at that step: move -> [wins, tries].
+    def replays(self, name: str, on_replay=None):
+        """A function that replays a lost run from the steps it is given, with a different move at each.
 
+        It says which replays won. Next to it comes what it has seen so far: step -> move -> [wins, tries].
         Replays only ever touch the simulated world, so nothing real is changed however often they run.
         """
         info, steps = self._own(name)
@@ -101,6 +100,15 @@ class Debugger:
                     on_replay(step, move, win)
             return won
 
-        report = find_wrong_turn(len(steps), replay_from, budget, sure, seed=self.rng.randrange(1 << 30), after=AFTER)
+        return replay_from, results
+
+    def find(
+        self, name: str, budget: int = 64, sure: float = 0.95, on_replay=None
+    ) -> tuple[Report, dict[str, list[int]]]:
+        """Which step lost this run? Also returns how each other move did at that step: move -> [wins, tries]."""
+        replay_from, results = self.replays(name, on_replay)
+        steps, seed = len(self.store.steps(name)), self.rng.randrange(1 << 30)
+        before = BEFORE if self.agent.name == "tiny" else NEUTRAL  # measured on the tiny model only
+        report = find_wrong_turn(steps, replay_from, budget, sure, seed=seed, before=before, after=AFTER)
         self.store.add(name, "wrong turn", dict(step=report.step, sure=round(report.sure, 3), replays=report.replays))
         return report, results.get(report.step, {})
