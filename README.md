@@ -109,6 +109,8 @@ By default it expects that luck can sometimes save even a hopeless run. The simu
 
 The browser engine and the Python code are twins. The tests replay the same 300 recorded runs in both and compare every reply. They also compare the scores of all 312 words at six decisions, the belief of the search over 40 replays, and all 36,864 gradients of one training step.
 
+Every push also plays the finished page from the lost run to the retrained agent, in Chromium, Firefox and WebKit (Safari's engine), and once more on an iPhone-sized screen. The test fails if the page talks to any other server, or if the curves are not drawn.
+
 ```mermaid
 flowchart LR
   A[Lost run] --> B[Rewind to a step]
