@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Web
+node_modules/
+web/dist/
+web/dist-single/
+web/kernels/kernels.wasm
+web/test-results/
+web/playwright-report/
+
+# Made by the tools
+*.db
+*.pt
+vocab.json
+
+# Never commit keys
+.env
+.env.*
+!.env.example
