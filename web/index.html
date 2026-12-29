@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WrongTurn</title>
+    <meta name="description" content="A small language model, trained from scratch, works as an on-call agent in your browser. When it fails, it finds the exact step where it went wrong and learns from it." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WrongTurn: an AI agent that finds its own mistake and learns from it" />
+    <meta property="og:description" content="It was trained from scratch, and it debugs and teaches itself in a browser tab. No server, no API key." />
+    <meta property="og:url" content="%SITE%" />
+    <meta property="og:image" content="%SITE%preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070a12" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
