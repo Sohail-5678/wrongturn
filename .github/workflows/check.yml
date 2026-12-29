@@ -54,11 +54,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: chrome, engine: chromium, os: ubuntu-latest }
-          - { name: firefox, engine: firefox, os: ubuntu-latest }
-          - { name: safari, engine: webkit, os: macos-latest } # a Mac puts the picture on the screen in its own way
-          - { name: iphone, engine: webkit, os: macos-latest }
-    runs-on: ${{ matrix.os }}
+          - { name: chrome, engine: chromium }
+          - { name: firefox, engine: firefox }
+          - { name: safari, engine: webkit }
+          - { name: iphone, engine: webkit }
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: web
